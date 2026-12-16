@@ -1,0 +1,35 @@
+-- Les tables qui ont une clé étrangère sont supprimées en premier
+DROP TABLE IF EXISTS ips_colleges;
+DROP TABLE IF EXISTS ips_lycees;
+DROP TABLE IF EXISTS etablissements;
+
+CREATE TABLE etablissements (
+    uai TEXT PRIMARY KEY,
+    nom_etablissement TEXT,
+    type_etablissement TEXT,
+    statut_public_prive TEXT,
+    code_commune TEXT,
+    nom_commune TEXT,
+    appartenance_education_prioritaire TEXT,
+    date_ouverture TEXT
+);
+
+CREATE TABLE ips_colleges (
+    uai TEXT PRIMARY KEY REFERENCES etablissements (uai),
+    nom_de_l_etablissement TEXT,
+    secteur TEXT,
+    ips REAL,
+    ecart_type_de_l_ips REAL,
+    ips_national REAL
+);
+
+CREATE TABLE ips_lycees (
+    uai TEXT PRIMARY KEY REFERENCES etablissements (uai),
+    nom_de_l_etablissement TEXT,
+    secteur TEXT,
+    type_de_lycee TEXT,
+    ips_etab REAL,
+    ips_national_legt REAL,
+    ips_national_lpo REAL,
+    ips_national_lp REAL
+);
