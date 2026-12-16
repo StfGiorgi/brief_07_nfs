@@ -7,6 +7,10 @@ FICHIERS = {
 
 
 def nettoyage(annuaire):
+    """fonction de nettoyage de la table etablissement.
+    remplace les cellules vides par les bonnes valeurs
+    corrige les ecritures de certaines valeurs et remplace 2 colonnes
+    """
     annuaire["education_prioritaire"] = annuaire[
         "appartenance_education_prioritaire"
     ].fillna("hors éducation prioritaire")
@@ -21,6 +25,10 @@ def nettoyage(annuaire):
         .str.replace("Ecole", "École")
     )
 
+    # ligne qui supprime les deux espaces dans les noms de communes
+    # r"\s+" : Le motif recherché, écrit sous forme d'expression régulière
+    # regex=True : Indique à Pandas d'interpréter le premier argument (r"\s+")
+    # comme une expression régulière et non comme du texte littéral (sinon il chercherait littéralement les caractères)
     annuaire["nom_commune"] = (
         annuaire["nom_commune"]
         .str.replace("Ecully", "Écully")
@@ -34,6 +42,9 @@ def nettoyage(annuaire):
 
 
 def creat_etab_prio(etab_prio):
+    """Création de la table des établissements prioritaires.
+    Qui répondent à REP ou REP+ en label
+    """
     etab_prio = etab_prio[
         (etab_prio["education_prioritaire"] == "REP")
         | (etab_prio["education_prioritaire"] == "REP+")
@@ -60,9 +71,13 @@ def importer(con):
     # Une ligne par UAI : on garde la première ligne de chaque établissement
     etablissements = annuaire.drop_duplicates("uai")
     etablissements = nettoyage(etablissements)
-    etab_prio = creat_etab_prio(etablissements)
     remplir(etablissements, "etablissements", con)
+
+    # permet l'appel de la fonction de formatage du df puis l'appel au remplissage de la table avec ce df
+    etab_prio = creat_etab_prio(etablissements)
     remplir(etab_prio, "etablissements_prioritaires", con)
+
+    # permet le remplissage des tables avec les fichiers donnés en début de code
     for nom, fichier in FICHIERS.items():
         table = pd.read_csv(fichier, dtype={"code_insee_de_la_commune": str})
         remplir(table, nom, con)
