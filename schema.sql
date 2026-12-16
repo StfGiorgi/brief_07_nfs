@@ -38,3 +38,8 @@ CREATE TABLE ips_lycees (
     ips_national_lpo REAL,
     ips_national_lp REAL
 );
+
+CREATE TABLE etablissements_prioritaires (
+    uai TEXT PRIMARY KEY REFERENCES etablissements (uai),
+    label TEXT
+);

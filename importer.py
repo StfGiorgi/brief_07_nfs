@@ -30,6 +30,17 @@ def nettoyage(annuaire):
     return annuaire
 
 
+def creat_etab_prio(etab_prio):
+    etab_prio = etab_prio[
+        (etab_prio["education_prioritaire"] == "REP")
+        | (etab_prio["education_prioritaire"] == "REP+")
+    ]
+    etab_prio = etab_prio[["uai", "education_prioritaire"]].rename(
+        columns={"education_prioritaire": "label"}
+    )
+    return etab_prio
+
+
 def remplir(tableau, nom, con):
     # Garder les colonnes écrites dans schema.sql
     colonnes = [ligne[1] for ligne in con.execute(f"PRAGMA table_info({nom})")]
@@ -45,9 +56,10 @@ def importer(con):
     annuaire = annuaire.rename(columns={"identifiant_de_l_etablissement": "uai"})
     # Une ligne par UAI : on garde la première ligne de chaque établissement
     etablissements = annuaire.drop_duplicates("uai")
-    nettoyage(etablissements)
+    etablissements = nettoyage(etablissements)
+    etab_prio = creat_etab_prio(etablissements)
     remplir(etablissements, "etablissements", con)
-
+    remplir(etab_prio, "etablissements_prioritaires", con)
     for nom, fichier in FICHIERS.items():
         table = pd.read_csv(fichier, dtype={"code_insee_de_la_commune": str})
         remplir(table, nom, con)

@@ -1,6 +1,6 @@
 -- Controle cle orphelines etablissements
-SELECT e.uai, e.nom_de_l_etablissement, e.nom_de_la_commune
-FROM etablissements e
-LEFT JOIN annuaire a ON e.uai = a.identifiant_de_l_etablissement
-WHERE a.identifiant_de_l_etablissement IS NULL;
+SELECT p.uai, p.label
+FROM etablissements_prioritaires AS p
+LEFT JOIN etablissements AS e ON p.uai = e.uai
+WHERE e.uai IS NULL;
 

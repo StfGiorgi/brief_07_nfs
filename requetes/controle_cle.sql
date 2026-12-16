@@ -1,8 +1,8 @@
 -- Controle de cle des etablissements
 SELECT uai, COUNT(*) AS nb
-FROM etablissements
-GROUP BY uai
-HAVING COUNT(*) > 1;
+FROM etablissements_prioritaires
+GROUP BY uai;
+-- HAVING COUNT(*) > 1;
 
 -- # Controle de cle de annuaire
 -- SELECT COUNT(*) AS total_lignes,
