@@ -1,4 +1,4 @@
--- Part des collèges hors EP sous l'IPS national
+-- Communes avec la plus forte part de collèges sous l'IPS national
 SELECT e.code_commune, e.nom_commune, count(*) as nb_colleges,
 SUM(c.ips < c.ips_national) as nb_sous_ips_national,
 ROUND(AVG(c.ips < c.ips_national) * 100, 1) AS part_pct

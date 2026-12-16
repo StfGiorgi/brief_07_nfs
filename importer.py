@@ -81,5 +81,3 @@ def importer(con):
     for nom, fichier in FICHIERS.items():
         table = pd.read_csv(fichier, dtype={"code_insee_de_la_commune": str})
         remplir(table, nom, con)
-
-    print(len(annuaire) - len(etablissements))
