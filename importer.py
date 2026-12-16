@@ -6,6 +6,30 @@ FICHIERS = {
 }
 
 
+def nettoyage(annuaire):
+    annuaire["education_prioritaire"] = annuaire[
+        "appartenance_education_prioritaire"
+    ].fillna("hors éducation prioritaire")
+
+    annuaire["statut"] = (
+        annuaire["statut_public_prive"].str.lower().fillna("non renseigné")
+    )
+
+    annuaire["type_etablissement"] = (
+        annuaire["type_etablissement"]
+        .fillna("non renseigné")
+        .str.replace("Ecole", "École")
+    )
+
+    annuaire["nom_commune"] = (
+        annuaire["nom_commune"]
+        .str.replace("Ecully", "Écully")
+        .str.replace(r"\s+", " ", regex=True)
+        .str.strip()
+    )
+    return annuaire
+
+
 def remplir(tableau, nom, con):
     # Garder les colonnes écrites dans schema.sql
     colonnes = [ligne[1] for ligne in con.execute(f"PRAGMA table_info({nom})")]
@@ -21,6 +45,7 @@ def importer(con):
     annuaire = annuaire.rename(columns={"identifiant_de_l_etablissement": "uai"})
     # Une ligne par UAI : on garde la première ligne de chaque établissement
     etablissements = annuaire.drop_duplicates("uai")
+    nettoyage(etablissements)
     remplir(etablissements, "etablissements", con)
 
     for nom, fichier in FICHIERS.items():
