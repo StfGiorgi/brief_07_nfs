@@ -27,6 +27,7 @@ def nettoyage(annuaire):
         .str.replace(r"\s+", " ", regex=True)
         .str.strip()
     )
+
     return annuaire
 
 

@@ -1,4 +1,5 @@
 -- Les tables qui ont une clé étrangère sont supprimées en premier
+DROP TABLE IF EXISTS etablissements_prioritaires;
 DROP TABLE IF EXISTS ips_colleges;
 DROP TABLE IF EXISTS ips_lycees;
 DROP TABLE IF EXISTS etablissements;
