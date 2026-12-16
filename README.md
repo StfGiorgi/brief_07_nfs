@@ -29,7 +29,7 @@ uv run python lancer.py requetes/controle_college.sql
 
 ## Requète des indicateurs
 Indicateur 1 :
-
+--IPS moyen des collèges publics selon l'éducation prioritaire
 | Éducation prioritaire | IPS Moyen | Nombre (nb) |
 | :--- | :---: | :---: |
 | REP+ | 76.3 | 16 |
@@ -37,7 +37,7 @@ Indicateur 1 :
 | Hors éducation prioritaire | 109.8 | 83 |
 
 Indicateur 2 :
-
+-- Part des collèges hors EP sous l'IPS national
 | Nombre de collèges | Sous l'IPS national | Part (%) |
 | :---: | :---: | :---: |
 | 83 | 36 | 43.4 % |
@@ -55,3 +55,8 @@ Les indicateurs 1 et 2 ont montré qu'en moyenne, les collèges hors éducation 
 | 69034 | Caluire-et-Cuire | 3 | 1 | 33.3 % |
 | 69387 | Lyon (7e arr.) | 3 | 1 | 33.3 % |
 
+## Vues
+-- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6, 
+-- l'IPS du collège REP le plus favorisé.
+-- Pourquoi une vue : elle évite de réécrire la jointure ips_colleges / etablissements, 
+-- les filtres (public, hors éducation prioritaire) et le seuil dans chaque requête qui utilise cette liste.
