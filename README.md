@@ -27,3 +27,31 @@ Creation de la table "etablissements_prioritaires" pour ne garder que les REP ou
 uv run python lancer.py requetes/controle_cle.sql
 uv run python lancer.py requetes/controle_college.sql
 
+## Requète des indicateurs
+Indicateur 1 :
+
+| Éducation prioritaire | IPS Moyen | Nombre (nb) |
+| :--- | :---: | :---: |
+| REP+ | 76.3 | 16 |
+| REP | 83.9 | 17 |
+| Hors éducation prioritaire | 109.8 | 83 |
+
+Indicateur 2 :
+
+| Nombre de collèges | Sous l'IPS national | Part (%) |
+| :---: | :---: | :---: |
+| 83 | 36 | 43.4 % |
+
+Indicateur 3 :
+Les indicateurs 1 et 2 ont montré qu'en moyenne, les collèges hors éducation prioritaire vont bien (IPS moyen de 109.8). Pourtant, 43 % d'entre eux sont sous l'IPS national. L'indicateur 3 cherche où ils se trouvent. Si plusieurs collèges défavorisés sont regroupés dans une même commune, c'est un signal pour le commanditaire : ces communes accueillent un public proche de l'éducation prioritaire, sans en avoir le label ni les moyens.
+
+| Code commune | Commune | Nombre de collèges | Sous l'IPS national | Part (%) |
+| :---: | :--- | :---: | :---: | :---: |
+| 69266 | Villeurbanne | 4 | 4 | 100.0 % |
+| 69290 | Saint-Priest | 3 | 3 | 100.0 % |
+| 69282 | Meyzieu | 3 | 2 | 66.7 % |
+| 69385 | Lyon (5e arr.) | 3 | 2 | 66.7 % |
+| 69383 | Lyon (3e arr.) | 5 | 3 | 60.0 % |
+| 69034 | Caluire-et-Cuire | 3 | 1 | 33.3 % |
+| 69387 | Lyon (7e arr.) | 3 | 1 | 33.3 % |
+
