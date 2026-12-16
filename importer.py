@@ -27,7 +27,9 @@ def nettoyage(annuaire):
         .str.replace(r"\s+", " ", regex=True)
         .str.strip()
     )
-
+    annuaire = annuaire.drop(
+        columns=["appartenance_education_prioritaire", "statut_public_prive"]
+    )
     return annuaire
 
 

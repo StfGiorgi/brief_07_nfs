@@ -8,17 +8,12 @@ CREATE TABLE etablissements (
     uai TEXT PRIMARY KEY,
     nom_etablissement TEXT,
     type_etablissement TEXT,
-    statut_public_prive TEXT,
     statut TEXT,
     code_commune TEXT,
     nom_commune TEXT,
-    appartenance_education_prioritaire TEXT,
     education_prioritaire TEXT,
     date_ouverture TEXT
 );
-
-ALTER TABLE etablissements DROP COLUMN appartenance_education_prioritaire;
-ALTER TABLE etablissements DROP COLUMN statut_public_prive;
 
 CREATE TABLE ips_colleges (
     uai TEXT PRIMARY KEY REFERENCES etablissements (uai),
