@@ -19,7 +19,7 @@ vues            0
 Execution des requetes de contrôle à chaque nettoyage
 
 ## Etape de nettoyage
-Modification de "import.py" avec creation d'une fonction de nettoyage des ETS
+Modification de "importer.py" avec creation d'une fonction de nettoyage des ETS
 Creation de la table "etablissements_prioritaires" pour ne garder que les REP ou REP+ avec leur code UAI
 
 # SQL
