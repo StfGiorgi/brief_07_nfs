@@ -64,6 +64,11 @@ Permet de confirmer le seuil de 92.6%
 | REP | 83.9 | 17 | 77.8 | 92.6 |
 | hors éducation prioritaire | 109.8 | 83 | 79.6 | 147.6 |
 
+Indicateur 5 :
+Contrôle de l'IPS moyen du Rhône pour vérifier s'il y a une piste supplémentaire de seuil
+
+ips_moyen
+101.42
 
 ## Vues
 -- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6, 
