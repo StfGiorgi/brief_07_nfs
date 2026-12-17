@@ -55,6 +55,16 @@ Les indicateurs 1 et 2 ont montré qu'en moyenne, les collèges hors éducation 
 | 69034 | Caluire-et-Cuire | 3 | 1 | 33.3 % |
 | 69387 | Lyon (7e arr.) | 3 | 1 | 33.3 % |
 
+Indicateur 4 :
+Permet de confirmer le seuil de 92.6%
+
+| education_prioritaire | IPS_Moyen | nb | ips_min | ips_max |
+| :--- | :---: | :---: | :---: | :---: |
+| REP+ | 76.3 | 16 | 69.1 | 85.2 |
+| REP | 83.9 | 17 | 77.8 | 92.6 |
+| hors éducation prioritaire | 109.8 | 83 | 79.6 | 147.6 |
+
+
 ## Vues
 -- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6, 
 -- l'IPS du collège REP le plus favorisé.
