@@ -87,3 +87,9 @@ Utilisation du seuil de 92.6 pour vérifier la liste des collèges à donner au 
 -- l'IPS du collège REP le plus favorisé.
 -- Pourquoi une vue : elle évite de réécrire la jointure ips_colleges / etablissements, 
 -- les filtres (public, hors éducation prioritaire) et le seuil dans chaque requête qui utilise cette liste.
+
+## Graphique
+![Les collèges classés par type d'éducation et IPS](figures/graphique.png)
+
+## Conclusion
+Six collèges publics hors éducation prioritaire ont un IPS inférieur à celui du collège REP le plus favorisé (92.6) : leur public est comparable à celui de l'éducation prioritaire, sans en avoir le label.
