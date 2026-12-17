@@ -70,6 +70,18 @@ Contrôle de l'IPS moyen du Rhône pour vérifier s'il y a une piste supplément
 ips_moyen
 101.42
 
+Liste collèges :
+Utilisation du seuil de 92.6 pour vérifier la liste des collèges à donner au commanditaire
+
+| uai | nom_etablissement | nom_commune | ips |
+| :--- | :--- | :--- | :---: |
+| 0692583H | Collège Paul Vallon | Givors | 79.6 |
+| 0692520P | Collège Frédéric Mistral | Feyzin | 89.0 |
+| 0692417C | Collège Boris Vian | Saint-Priest | 89.2 |
+| 0692160Y | Collège Gérard Philipe | Saint-Priest | 90.3 |
+| 0692164C | Collège La Platière | Thizy-les-Bourgs | 90.5 |
+| 0694406P | Collège Simone Veil | Saint-Priest | 92.1 |
+
 ## Vues
 -- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6, 
 -- l'IPS du collège REP le plus favorisé.
