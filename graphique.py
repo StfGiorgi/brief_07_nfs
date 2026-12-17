@@ -3,7 +3,7 @@ import sqlite3
 import matplotlib.pyplot as plt
 import pandas as pd
 
-SEUIL = 92.6  # IPS du collège REP le plus favorisé (requetes/liste_collges.sql)
+SEUIL = 95.6  # IPS du collège REP le plus favorisé (requetes/liste_collges.sql)
 IPS_NATIONAL = 106.1  # IPS national des collèges (colonne ips_national)
 
 # 1. Lire les données : une ligne par collège public

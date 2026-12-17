@@ -56,7 +56,7 @@ Les indicateurs 1 et 2 ont montré qu'en moyenne, les collèges hors éducation 
 | 69387 | Lyon (7e arr.) | 3 | 1 | 33.3 % |
 
 Indicateur 4 :
-Permet de confirmer le seuil de 92.6%
+Permet de confirmer le seuil de 92.6% auquel nous ajouterons +3 en INCERTITUDE ABSOLUE
 
 | education_prioritaire | IPS_Moyen | nb | ips_min | ips_max |
 | :--- | :---: | :---: | :---: | :---: |
@@ -71,7 +71,7 @@ ips_moyen
 101.42
 
 Liste collèges :
-Utilisation du seuil de 92.6 pour vérifier la liste des collèges à donner au commanditaire
+Utilisation du seuil de 92.6 + 3 en INCERTITUDE ABSOLUE pour vérifier la liste des collèges à donner au commanditaire
 
 | uai | nom_etablissement | nom_commune | ips |
 | :--- | :--- | :--- | :---: |
@@ -83,7 +83,7 @@ Utilisation du seuil de 92.6 pour vérifier la liste des collèges à donner au 
 | 0694406P | Collège Simone Veil | Saint-Priest | 92.1 |
 
 ## Vues
--- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6, 
+-- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6 + 3, 
 -- l'IPS du collège REP le plus favorisé.
 -- Pourquoi une vue : elle évite de réécrire la jointure ips_colleges / etablissements, 
 -- les filtres (public, hors éducation prioritaire) et le seuil dans chaque requête qui utilise cette liste.
@@ -92,4 +92,4 @@ Utilisation du seuil de 92.6 pour vérifier la liste des collèges à donner au 
 ![Les collèges classés par type d'éducation et IPS](figures/graphique.png)
 
 ## Conclusion
-Six collèges publics hors éducation prioritaire ont un IPS inférieur à celui du collège REP le plus favorisé (92.6) : leur public est comparable à celui de l'éducation prioritaire, sans en avoir le label.
+Six collèges publics hors éducation prioritaire ont un IPS inférieur à celui du collège REP le plus favorisé (92.6 + 3) : leur public est comparable à celui de l'éducation prioritaire, sans en avoir le label.
