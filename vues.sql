@@ -12,6 +12,7 @@ SELECT
     c.ips
 FROM etablissements AS e
 JOIN ips_colleges AS c ON e.uai = c.uai
-WHERE e.education_prioritaire = 'hors éducation prioritaire'
-  AND c.ips < 95.6;
--- ORDER BY c.ips;
+WHERE c.secteur = 'public'
+  AND e.education_prioritaire = 'hors éducation prioritaire'
+  AND c.ips < 95.6
+ORDER BY c.ips;

@@ -73,14 +73,20 @@ ips_moyen
 Liste collèges :
 Utilisation du seuil de 92.6 + 3 en INCERTITUDE ABSOLUE pour vérifier la liste des collèges à donner au commanditaire
 
-| uai | nom_etablissement | nom_commune | ips |
-| :--- | :--- | :--- | :---: |
-| 0692583H | Collège Paul Vallon | Givors | 79.6 |
-| 0692520P | Collège Frédéric Mistral | Feyzin | 89.0 |
-| 0692417C | Collège Boris Vian | Saint-Priest | 89.2 |
-| 0692160Y | Collège Gérard Philipe | Saint-Priest | 90.3 |
-| 0692164C | Collège La Platière | Thizy-les-Bourgs | 90.5 |
-| 0694406P | Collège Simone Veil | Saint-Priest | 92.1 |
+| | uai | nom_etablissement | code_commune | nom_commune | ips |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **0** | 0692583H | Collège Paul Vallon | 69091 | Givors | 79.6 |
+| **1** | 0692520P | Collège Frédéric Mistral | 69276 | Feyzin | 89.0 |
+| **2** | 0692417C | Collège Boris Vian | 69290 | Saint-Priest | 89.2 |
+| **3** | 0692160Y | Collège Gérard Philipe | 69290 | Saint-Priest | 90.3 |
+| **4** | 0692164C | Collège La Platière | 69248 | Thizy-les-Bourgs | 90.5 |
+| **5** | 0694406P | Collège Simone Veil | 69290 | Saint-Priest | 92.1 |
+| **6** | 0691798E | Collège les Battières | 69385 | Lyon | 93.3 |
+| **7** | 0691478G | Collège Jean Macé | 69266 | Villeurbanne | 93.3 |
+| **8** | 0691481K | Collège Laurent Mourguet | 69081 | Écully | 93.3 |
+| **9** | 0690590S | Collège Sainte-Marie | 69066 | Cours | 94.3 |
+| **10** | 0691675W | Collège Louis Jouvet | 69266 | Villeurbanne | 94.5 |
+| **11** | 0692420F | Collège Maurice Utrillo | 69115 | Limas | 94.7 |
 
 ## Vues
 -- Règle métier : un collège public hors éducation prioritaire est à regarder en priorité si son IPS est inférieur à 92.6 + 3, 
