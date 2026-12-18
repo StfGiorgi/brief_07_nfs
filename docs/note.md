@@ -56,11 +56,16 @@ L’application du seuil de 95,6 points fait ressortir **11 collèges** publics 
 | 0691675W | Collège Louis Jouvet | Villeurbanne | 94,5 |
 | 0692420F | Collège Maurice Utrillo | Limas | 94,7 |
 
+A noter nous avons identifié un collège privé sous le seuil :
+| UAI | Établissement | Commune | IPS |
+| :--- | :--- | :--- | :--- |
+| 0690590S | Collège Sainte-Marie | Cours | 94,3 |
+
 ### Graphiques
 ![Les collèges classés par type d'éducation et IPS](../figures/graphique.png)
 
 ## 7. Conclusion
-L’analyse identifie 12 collèges hors REP et REP+ dont l’IPS est inférieur ou égal au seuil IPS déterminé à 95,6.
+L’analyse identifie 11 collèges hors REP et REP+ dont l’IPS est inférieur ou égal au seuil IPS déterminé à 95,6.
 
 Ce résultat montre que certains collèges non classés en éducation prioritaire peuvent présenter un IPS faible, parfois inférieur à celui d’établissements classés en REP ou REP+.
 
